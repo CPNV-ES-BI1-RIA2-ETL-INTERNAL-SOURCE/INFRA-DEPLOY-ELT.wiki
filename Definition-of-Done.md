@@ -2,4 +2,4 @@
 - Docker is installed runs in compliance with best pratices 
   - [Prerequisites & Installation](https://docs.docker.com/engine/install/debian/)
   - [Post-installation steps (manage right on docker engine & start at boot)](https://docs.docker.com/engine/install/linux-postinstall/)
-  - Docker logs are identified and clean
+  - [Docker logs are identified and clean](https://docs.docker.com/engine/daemon/logs/)
