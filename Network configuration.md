@@ -1,31 +1,20 @@
 ## Routing tables
-### Main (DMZ)
+### DMZ
 
 | DESTINATION | TARGET |
 | ----------- | ------ |
 | 0.0.0.0     | I-GW   |
 | 10.0.0.0/16 | local  
-### LAN-ETL
+### Private subnets
 
 | DESTINATION | TARGET   |
 | ----------- | -------- |
 | 0.0.0.0     | 10.0.0.5 |
 | 10.0.0.0/16 | local    |
 
-### LAN-ELT
-
-| DESTINATION | TARGET   |
-| ----------- | -------- |
-| 0.0.0.0     | 10.0.0.5 |
-| 10.0.0.0/16 | local    |
 
 ## Security group rules (inbound - Only )
-### ELT
-
-| Type | (Protocol) | (Port range) | Source      | Allow/Deny | Description            |
-| ---- | ---------- | ------------ | ----------- | ---------- | ---------------------- |
-| SSH  |            |              | 10.0.0.5/32 | Allow      | SSH access from NatSrv |
-### ETL
+### Private subnets
 
 | Type | (Protocol) | (Port range) | Source      | Allow/Deny | Description            |
 | ---- | ---------- | ------------ | ----------- | ---------- | ---------------------- |
