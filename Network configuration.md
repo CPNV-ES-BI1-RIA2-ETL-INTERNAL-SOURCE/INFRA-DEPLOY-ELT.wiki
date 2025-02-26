@@ -14,6 +14,12 @@
 
 
 ## Security group rules (inbound - Only )
+### Public subnet
+
+| Type | (Protocol) | (Port range) | Source                   | Allow/Deny | Description                             |
+| ---- | ---------- | ------------ | ------------------------ | ---------- | --------------------------------------- |
+| All  |            |              | all private subnets CIDR | Allow      | Access from private subnets (to go out) |
+
 ### Private subnets
 
 | Type | (Protocol) | (Port range) | Source      | Allow/Deny | Description            |
