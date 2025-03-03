@@ -10,3 +10,10 @@ Deliver a first version of infrastructure provisioning with terraform (and modul
 	- Dependencies in terraform code
 	- SSH access
 - Link with ansible for configuration
+# Sprint 4 (-> 07.03)
+## Integration
+- Deploy actual code on AWS
+## Development
+- Automatic deployment conception (first version)
+- Automatic DNS entries
+- Setup reverse proxy on NAT server
