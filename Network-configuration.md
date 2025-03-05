@@ -26,5 +26,5 @@
 | Type  | (Protocol) | (Port range) | Source           | Allow/Deny | Description                                      |
 | ----- | ---------- | ------------ | ---------------- | ---------- | ------------------------------------------------ |
 | SSH   | TCP        | 22           | [NAT_PRIVATE_IP] | Allow      | SSH access from the nat server                   |
-| HTTP  | TCP        | 80           | 0.0.0.0/0        | Allow      | HTTP access from the nat server (reverse proxy)  |
-| HTTPS | TCP        | 443          | 0.0.0.0/0        | Allow      | HTTPS access from the nat server (reverse proxy) |
+| HTTP  | TCP        | 80           | [NAT_PRIVATE_IP] | Allow      | HTTP access from the nat server (reverse proxy)  |
+| HTTPS | TCP        | 443          | [NAT_PRIVATE_IP] | Allow      | HTTPS access from the nat server (reverse proxy) |
