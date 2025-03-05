@@ -14,7 +14,7 @@
 
 
 ## Security group rules (inbound - Only )
-> All traffic is authorized is egress.
+> All traffic is authorized in egress.
 ### Public subnet
 
 | Type | (Protocol) | (Port range) | Source                   | Allow/Deny | Description                             |
