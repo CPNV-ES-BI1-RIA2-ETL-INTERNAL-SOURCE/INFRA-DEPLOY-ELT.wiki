@@ -4,39 +4,27 @@
 | DESTINATION | TARGET |
 | ----------- | ------ |
 | 0.0.0.0     | I-GW   |
-| 10.0.0.0/16 | local  
+| [VPC_CIDR]  | local  
 ### Private subnets
 
-| DESTINATION | TARGET   |
-| ----------- | -------- |
-| 0.0.0.0     | 10.0.0.5 |
-| 10.0.0.0/16 | local    |
+| DESTINATION | TARGET           |
+| ----------- | ---------------- |
+| 0.0.0.0     | [NAT_PRIVATE_IP] |
+| [VPC_CIDR]  | local            |
 
 
 ## Security group rules (inbound - Only )
+> All traffic is authorized is egress.
 ### Public subnet
 
 | Type | (Protocol) | (Port range) | Source                   | Allow/Deny | Description                             |
 | ---- | ---------- | ------------ | ------------------------ | ---------- | --------------------------------------- |
-| All  |            |              | all private subnets CIDR | Allow      | Access from private subnets (to go out) |
+| All  | all        |              | all private subnets CIDR | Allow      | Access from private subnets (to go out) |
 
 ### Private subnets
 
-| Type | (Protocol) | (Port range) | Source      | Allow/Deny | Description            |
-| ---- | ---------- | ------------ | ----------- | ---------- | ---------------------- |
-| SSH  |            |              | 10.0.0.5/32 | Allow      | SSH access from NatSrv |
-## Network ACL (VPC)
-
-### Inbound
-
-| Type        | (Protocol) | (Port range) | Source         | Allow/Deny | Description                          |
-| ----------- | ---------- | ------------ | -------------- | ---------- | ------------------------------------ |
-| SSH         |            |              | 193.5.240.9/32 | Allow      | SSH access  from CPNV                |
-| All traffic | all        | all          | 0.0.0.0/0      | Deny       | Deny all unwanted traffic to the VPC |
-
-### Outbound
-
-| Type        | (Protocol) | (Port range) | Source    | Allow/Deny | Description |
-| ----------- | ---------- | ------------ | --------- | ---------- | ----------- |
-| All traffic | all        | all          | 0.0.0.0/0 | Allow      | (default)   |
-| All traffic | all        | all          | 0.0.0.0/0 | Deny       | (default)   |
+| Type  | (Protocol) | (Port range) | Source           | Allow/Deny | Description                                      |
+| ----- | ---------- | ------------ | ---------------- | ---------- | ------------------------------------------------ |
+| SSH   | TCP        | 22           | [NAT_PRIVATE_IP] | Allow      | SSH access from the nat server                   |
+| HTTP  | TCP        | 80           | 0.0.0.0/0        | Allow      | HTTP access from the nat server (reverse proxy)  |
+| HTTPS | TCP        | 443          | 0.0.0.0/0        | Allow      | HTTPS access from the nat server (reverse proxy) |
