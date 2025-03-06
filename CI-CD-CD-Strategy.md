@@ -17,5 +17,3 @@ The idea is to identify the different strategies to be applied at each layer of 
 ## CDistribution
 
 ## CDeyloyment
-
-Translated with DeepL.com (free version)
