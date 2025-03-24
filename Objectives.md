@@ -17,3 +17,10 @@ Deliver a first version of infrastructure provisioning with terraform (and modul
 - Automatic deployment conception (first version)
 - Automatic DNS entries
 - Setup reverse proxy on NAT server
+# Sprint 5 (-> 28.03)
+## Integration
+- Deploy infrastructure for the demonstration on friday 28.03
+## Development
+- Automatic deployment conception
+- Adapt size of host instances
+- Creating SSH key pairs
